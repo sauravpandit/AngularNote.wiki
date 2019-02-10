@@ -34,3 +34,4 @@ There are two ways to make a service a singleton in Angular:
 If a module provides both providers and declarations (components, directives, pipes) then loading it in a child injector such as a route, would duplicate the provider instances.Angular provides a way to separate providers out of the module so that same module can be imported into the root module with providers and child modules without providers.
 * Create a static method forRoot() (by convention) on the module.
 * Place the providers into the forRoot method as follows.
+For this reason Angular provides a way to separate providers out of the module so that same module can be imported into the root module with providers and child modules without providers.
