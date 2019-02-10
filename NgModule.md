@@ -35,3 +35,7 @@ If a module provides both providers and declarations (components, directives, pi
 * Create a static method forRoot() (by convention) on the module.
 * Place the providers into the forRoot method as follows.
 For this reason Angular provides a way to separate providers out of the module so that same module can be imported into the root module with providers and child modules without providers.
+
+## The eagerly loaded scenario
+When an eagerly loaded module provides a service, for example a UserService, that service is available application-wide. If the root module provides UserService and imports another module that provides the same UserService, Angular registers one of them in the root app injector (see What if I import the same module twice?).
+Then, when some component injects UserService, Angular finds it in the app root injector, and delivers the app-wide singleton service. No problem.
