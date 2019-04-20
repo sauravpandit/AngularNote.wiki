@@ -1,9 +1,9 @@
 Angular Material:
-Component based framework follow Material Design Pattern.
-Provide CDK for creating customization of existing component.
+* Component based framework follow Material Design Pattern.
+* Provide CDK for creating customization of existing component.
 How to apply Theme:
 Material provide built in SAAS mixin for applying theme. 
-A bis theme will look like below
+A basic theme will look like below.
 
 `@import '~@angular/material/theming';`
 `// Plus imports for other components in your app.`
@@ -29,3 +29,15 @@ A bis theme will look like below
 `// Alternatively, you can import and @include the theme mixins for each component`
 `// that you are using.`
 `@include angular-material-theme($candy-app-theme);`
+
+For multiple theme define your them and wrap them inside class
+
+`// Define an alternate dark theme.`
+`$dark-primary: mat-palette($mat-blue-grey);`
+`$dark-accent:  mat-palette($mat-amber, A200, A100, A400);`
+`$dark-warn:    mat-palette($mat-deep-orange);`
+`$dark-theme:   mat-dark-theme($dark-primary, $dark-accent, $dark-warn); `
+`// `.unicorn-dark-theme` will be affected by this alternate dark theme instead of the default theme.`
+`.unicorn-dark-theme {`
+  `@include angular-material-theme($dark-theme);`
+`}`
