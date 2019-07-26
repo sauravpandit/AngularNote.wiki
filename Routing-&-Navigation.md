@@ -13,3 +13,5 @@ Router links: The RouterLink directives on the anchor tags give the router contr
 Active router links: The RouterLinkActive directive toggles css classes for active RouterLink bindings based on the current RouterState. Active route links cascade down through each level of the route tree, so parent and child router links can be active at the same time. To override this behavior, you can bind to the [routerLinkActiveOptions] input binding with the { exact: true } expression. By using { exact: true }, a given RouterLink will only be active if its URL is an exact match to the current URL.
 
 Router state: After the end of each successful navigation lifecycle, the router builds a tree of ActivatedRoute objects that make up the current state of the router
+
+Technically, pathMatch = 'full' results in a route hit when the remaining, unmatched segments of the URL match ''. In this example, the redirect is in a top level route so the remaining URL and the entire URL are the same thing.
